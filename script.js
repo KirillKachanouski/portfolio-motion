@@ -231,9 +231,16 @@ async function startPortfolio() {
     const oy = lower ? -rowStride * (1 - q) : dy * g.vh * (g.c === 1 ? .95 : .34) * (1 - q);
     const tilt = (1 - q) * .22 * (g.c - 1 || .5) * dy;
     const cs = Math.cos(tilt), sn = Math.sin(tilt);
+    // Measure the facing edge before hover scaling so the row stays fixed.
+    c.rowEdge = lower ? -Infinity : Infinity;
     for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
-      const k = iy * (NX + 1) + ix, x = (ix / NX - .5) * g.w * scale, y = ((1 - iy / NY) * scale - .5) * g.h;
+      const k = iy * (NX + 1) + ix, baseX = (ix / NX - .5) * g.w;
+      const x = baseX * scale, y = ((1 - iy / NY) * scale - .5) * g.h;
       const z = -GZ - (1 - q) * .6 * Math.sin(ix / NX * Math.PI);
+      if (iy === (lower ? 0 : NY)) {
+        const edge = (g.y + oy + baseX * sn + (.5 - iy / NY) * g.h * cs) * GZ / -z;
+        c.rowEdge = lower ? Math.max(c.rowEdge, edge) : Math.min(c.rowEdge, edge);
+      }
       const px = g.x + ox + x * cs - y * sn, py = g.y + oy + x * sn + y * cs;
       pos.setXYZ(k, px, py, z);
     }
@@ -247,16 +254,12 @@ async function startPortfolio() {
     const lowerMeshes = [];
     for (const c of cards) {
       if (c.i < cols) continue;
-      const mesh = c.inGrid ? c.mesh : c.arrival?.mesh;
-      if (!mesh?.visible) continue;
-      const lower = c.i >= firstGridCount;
-      if (lower) lowerMeshes.push(mesh);
-      const pos = mesh.geometry.attributes.position;
-      for (let k = 0; k < pos.count; k++) {
-        const y = pos.getY(k) * GZ / -pos.getZ(k);
-        if (lower) top = Math.max(top, y);
-        else bottom = Math.min(bottom, y);
-      }
+      const card = c.inGrid ? c : c.arrival;
+      if (!card?.mesh.visible) continue;
+      if (c.i >= firstGridCount) {
+        lowerMeshes.push(card.mesh);
+        top = Math.max(top, card.rowEdge);
+      } else bottom = Math.min(bottom, card.rowEdge);
     }
     const gap = rowStride - grid(0).h;
     const overlap = top + gap - bottom;
