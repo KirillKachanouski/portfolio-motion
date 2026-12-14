@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Kiryl Kachanouski">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kiryl Kachanouski - Projects Portfolio">
+<meta property="og:locale" content="en_US">
+<title>Kiryl Kachanouski - Portfolio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="track">
+  <main class="stage" id="stage">
+    <h1 aria-label="Craft in motion">
+      <div class="hl" id="l1" aria-hidden="true"><span>PROJECTS</span></div>
+      <div class="hl" id="l2" aria-hidden="true"><span>PORTFOLIO</span></div>
+    </h1>
+    <div id="cap">MOTION DESIGN IN GAME INDUSTRY</div>
+    <div id="glow"></div>
+    <canvas id="gl"></canvas>
+    <button id="scroll-cue" type="button" aria-label="Scroll to portfolio grid">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+    </button>
+    <header class="top">
+      <div class="logo">KIRYL KACHANOUSKI</div>
+      <nav class="acts">
+        <a href="https://t.me/OkiNaws" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.2 18.5 20c-.2 1-1 1.2-1.8.6l-5.3-3.9-2.6 2.5.4-4.8 9.5-8.6-11.8 7.4-4.6-1.4c-.9-.3-.9-.9.2-1.3L20.7 3c.8-.3 1.3-.2 1.1.2Z"/></svg>Telegram</a>
+        <a href="https://www.linkedin.com/in/kiryl-kachanouski-74646724b/" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.3" cy="4.5" r="2.3"/><path d="M2.3 8h4v14h-4zm7 0h3.9v1.9C14 8.5 15.4 7.7 17.2 7.7c3.5 0 4.8 2.2 4.8 5.9V22h-4.1v-7.6c0-2.1-.5-3.1-2.1-3.1-1.7 0-2.4 1.2-2.4 3.1V22H9.3z"/></svg>LinkedIn</a>
+        <a href="cv.pdf" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z"/><path d="M13 2v6h6M8 12h8M8 16h6"/></g></svg>CV</a>
+      </nav>
+    </header>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-panel">
+    <header><h2 id="viewer-title"></h2><button id="viewer-close" type="button" aria-label="Close player" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <video id="full-video" controls playsinline></video>
+  </div>
+</dialog>
+<script src="./script.js"></script>
+</body>
+</html>
