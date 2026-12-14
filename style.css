@@ -49,7 +49,9 @@ html:has(#viewer[open]){overflow:hidden}
 #full-video{display:block;width:100%;max-height:calc(90dvh - 52px);background:var(--bg);object-fit:contain}
 
 #scroll-cue{position:absolute;left:50%;bottom:max(7vh,24px);transform:translateX(-50%);width:50px;height:50px}
-#scroll-cue,#viewer-close{display:grid;place-items:center;border:1px solid rgba(244,241,234,.55);border-radius:50%;color:var(--ink);background:transparent;cursor:pointer}
+#scroll-cue,#viewer-close{display:grid;place-items:center;border:1px solid rgba(244,241,234,.55);border-radius:50%;color:var(--ink);cursor:pointer}
+#scroll-cue{background:var(--bg)}
+#viewer-close{background:transparent}
 #viewer-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 #scroll-cue svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:scroll-nudge 1.8s ease-in-out infinite}
 @keyframes scroll-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}

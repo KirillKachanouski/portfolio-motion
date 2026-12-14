@@ -17,6 +17,7 @@ async function startPortfolio() {
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
+  const inverseEase = x => .5 - Math.sin(Math.asin(1 - 2 * x) / 3);
   const out = t => 1 - (1 - t) ** 3;
   const span = (p, a, b) => clamp((p - a) / (b - a));
 
@@ -167,7 +168,6 @@ async function startPortfolio() {
   }
   const openingProgress = .16;
   const scrollCue = $('scroll-cue');
-  const openingHead = span(openingProgress, RIB_A, RIB_B) * (PATH_L + cards.length * STEP);
   const finalProgress = Math.max(landingStart(firstGridCount - 1) + landingDuration, landingStart(cards.length - 1));
   function sizeTrack() {
     // Keep the original card size and scroll through the extra rows after landing.
@@ -179,9 +179,12 @@ async function startPortfolio() {
   sizeTrack();
   addEventListener('resize', sizeTrack);
   let target = openingProgress, p = openingProgress;
+  const scrollDuration = 2000;
   let autoScroll = null;
   scrollCue.addEventListener('click', () => {
-    autoScroll = { startY: scrollY, startTime: performance.now() };
+    // Resume the original speed curve from the currently rendered position.
+    const fraction = span(p, openingProgress, finalProgress);
+    autoScroll = { startTime: performance.now() - inverseEase(fraction) * scrollDuration };
   });
   function cancelAutoScroll() {
     autoScroll = null;
@@ -292,9 +295,7 @@ async function startPortfolio() {
     $('glow').style.opacity = intro;
     // ribbon, then the grid
     const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + cards.length * STEP, pr);
-    const cueOpacity = 1 - span(head, Math.max(openingHead, CARD_W), Math.max(openingHead, CARD_W) + STEP);
-    scrollCue.style.opacity = cueOpacity;
-    scrollCue.style.visibility = cueOpacity > 0 ? 'visible' : 'hidden';
+    scrollCue.style.visibility = pp < finalProgress ? 'visible' : 'hidden';
     for (const c of cards) {
       const s = head - c.i * STEP, end = PATH_L - CARD_W;
       const onRibbon = s > CARD_W && s < end;
@@ -417,9 +418,9 @@ async function startPortfolio() {
       return;
     }
     if (autoScroll) {
-      const elapsed = clamp((now - autoScroll.startTime) / 2000);
-      const bottom = 2 * H * (finalProgress - openingProgress);
-      window.scrollTo({top:mix(autoScroll.startY, bottom, ease(elapsed)), behavior:'instant'});
+      const elapsed = clamp((now - autoScroll.startTime) / scrollDuration);
+      const bottom = Math.ceil(2 * H * (finalProgress - openingProgress));
+      window.scrollTo({top:bottom * ease(elapsed), behavior:'instant'});
       readScroll();
       p = target;
       if (elapsed === 1) autoScroll = null;
